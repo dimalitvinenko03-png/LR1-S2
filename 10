@@ -1,0 +1,75 @@
+class TemperatureConverter:
+    """Клас для переведення Цельсія у Фаренгейт."""
+    
+    def __init__(self, celsius: float):
+        # Використовуємо сетер для перевірки при ініціалізації
+        self.celsius = celsius 
+
+    @property
+    def celsius(self) -> float:
+        """Гетер для приватного атрибута __celsius."""
+        return self.__celsius
+
+    @celsius.setter
+    def celsius(self, value: float):
+        """Сетер з валідацією абсолютного нуля."""
+        if value < -273.15:
+            raise ValueError("Температура не може бути нижчою за абсолютний нуль (-273.15°C)!")
+        self.__celsius = value
+
+    def convert_to_fahrenheit(self) -> float:
+        """Метод переведення у градуси Фаренгейта."""
+        return (self.__celsius * 9/5) + 32
+
+
+class DownloadTimer:
+    """Клас для розрахунку часу завантаження файлу."""
+    
+    def __init__(self, file_size_mb: float, internet_speed_mbps: float):
+        self.file_size_mb = file_size_mb
+        self.internet_speed_mbps = internet_speed_mbps
+
+    @property
+    def file_size_mb(self) -> float:
+        return self.__file_size_mb
+
+    @file_size_mb.setter
+    def file_size_mb(self, value: float):
+        if value <= 0:
+            raise ValueError("Розмір файлу повинен бути більшим за нуль!")
+        self.__file_size_mb = value
+
+    @property
+    def internet_speed_mbps(self) -> float:
+        return self.__internet_speed_mbps
+
+    @internet_speed_mbps.setter
+    def internet_speed_mbps(self, value: float):
+        if value <= 0:
+            raise ValueError("Швидкість інтернету повинна бути більшою за нуль!")
+        self.__internet_speed_mbps = value
+
+    def calculate_time(self) -> float:
+        """Повертає прогноз часу завантаження в секундах."""
+        # 1 Мегабайт (MB) = 8 Мегабіт (Mb)
+        return (self.__file_size_mb * 8) / self.__internet_speed_mbps
+
+
+if __name__ == "__main__":
+    print("--- Програма розрахунків (Варіант 10) ---")
+    try:
+        # Введення даних для температури
+        c_val = float(input("Введіть температуру в °C: "))
+        temp = TemperatureConverter(c_val)
+        print(f"Результат: {temp.convert_to_fahrenheit():.2f}°F\n")
+
+        # Введення даних для завантаження
+        f_size = float(input("Введіть розмір файлу (MB): "))
+        f_speed = float(input("Введіть швидкість (Mbps): "))
+        timer = DownloadTimer(f_size, f_speed)
+        print(f"Прогноз завантаження: {timer.calculate_time():.2f} сек.")
+
+    except ValueError as e:
+        print(f"Помилка валідації: {e}")
+    except Exception as e:
+        print(f"Виникла помилка: {e}")
